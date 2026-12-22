@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>생기부 도우미</title>
+<!-- 입구 페이지(2026-12-23): 방문자 수를 세고(AI 서논술형 채점과 같은 공개 카운터, 개인정보는 보내지 않음) 그 수를 주소 끝에 붙여 생기부 도우미로 넘긴다. 올린 곳: hapsum14.github.io/th-hub/saenggibu/ -->
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font:17px/1.6 'Malgun Gothic',system-ui,sans-serif;color:#3e2f22;background:linear-gradient(#b9dbf8,#eaf4e4 60%,#a9d077 60%)}main{width:min(420px,100%);background:#fffaf0;border:4px solid #9cc86a;border-radius:26px;padding:34px 26px 24px;text-align:center}h1{margin:0;font-size:28px;color:#3f6d26}p{margin:8px 0 22px;word-break:keep-all}a{display:block;background:#4f7f28;color:#fff;text-decoration:none;font-weight:700;font-size:19px;border-radius:16px;padding:14px}a:focus-visible{outline:3px solid #1d4f80;outline-offset:3px}#v{min-height:27px;margin-top:18px}small{color:#6b5a45}</style></head>
+<body><main><h1>생기부 도우미</h1><p>작성 · 점검 · 분석을 도와드려요.</p><a id="go" href="https://claude.ai/artifact/YHikLyvK8uqC9J7CGVHANw">들어가기</a><div id="v" aria-live="polite"></div><small>made by. 가운고 김태하</small></main>
+<script>
+const NS='hapsum14-saenggibu',K='sgb-visit',d=new Date(),day='d'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),go=document.getElementById('go');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const hit=Date.now()-(+ls(K)||0)>30*60*1000&&!/^(localhost|127\.)/.test(location.hostname); // 같은 브라우저는 30분에 한 번, 내 컴퓨터 시험은 세지 않음
+const get=async k=>{try{const r=await fetch(`https://abacus.jasoncameron.dev/${hit?'hit':'get'}/${NS}/${k}`);if(r.status===404&&!hit)return 0;if(r.ok){const j=await r.json();if(typeof j.value==='number')return j.value}}catch(e){}return null};
+Promise.all([get('total'),get(day)]).then(([t,n])=>{if(t===null||n===null)return;if(hit)ls(K,String(Date.now()));document.getElementById('v').textContent=`오늘 ${n.toLocaleString()}명 · 전체 ${t.toLocaleString()}명`;go.href+=`#v-${t}-${n}`});
+</script></body></html>
